@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>👨‍💼 Admin Panel</h3>
+
+<h5>Users</h5>
+<table class="table table-bordered">
+<tr><th>ID</th><th>Name</th><th>Role</th><th>Action</th></tr>
+
+{% for u in users %}
+<tr>
+<td>{{u.id}}</td>
+<td>{{u.username}}</td>
+<td>{{u.role}}</td>
+<td>
+<a href="/delete_user/{{u.id}}" class="btn btn-danger btn-sm">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<h5>All Tasks</h5>
+<table class="table table-bordered">
+<tr><th>Task</th><th>Status</th><th>User</th></tr>
+
+{% for t in tasks %}
+<tr>
+<td>{{t.title}}</td>
+<td>{{t.status}}</td>
+<td>{{t.user_id}}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
